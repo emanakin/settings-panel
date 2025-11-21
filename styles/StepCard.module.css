@@ -1,0 +1,236 @@
+.stepCard {
+  background: #ffffff;
+  border: 1px solid rgba(3, 2, 19, 0.08);
+  border-radius: 14px;
+  padding: 2rem 2.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  box-shadow: 0 16px 32px rgba(3, 2, 19, 0.05);
+}
+
+.stepCardInactive {
+  opacity: 0.65;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.stepHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.stepNumber {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #f1f2f7;
+  color: #6d6f83;
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+}
+
+.stepCopy {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.stepTitle {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #1b1c2d;
+  margin: 0;
+}
+
+.stepDescription {
+  font-size: 0.95rem;
+  color: #6c6e82;
+  margin: 0;
+}
+
+.statusBadge {
+  align-self: flex-start;
+  border-radius: 999px;
+  background: #f1f2f7;
+  padding: 0.2rem 0.8rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #4a4c5f;
+  border: 1px solid rgba(3, 2, 19, 0.08);
+}
+
+.cardContent {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.fieldRow {
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.field {
+  flex: 1;
+  min-width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.fieldLabel {
+  font-size: 0.85rem;
+  color: #4f5164;
+  font-weight: 600;
+}
+
+.inputButton {
+  position: relative;
+  border: 1px solid rgba(3, 2, 19, 0.1);
+  border-radius: 10px;
+  background: #ffffff;
+  padding: 0.85rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: #121325;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.inputButton:hover:not(:disabled) {
+  border-color: rgba(3, 2, 19, 0.28);
+  box-shadow: 0 6px 16px rgba(3, 2, 19, 0.12);
+}
+
+.inputButton:disabled {
+  cursor: not-allowed;
+  background: #f4f4f7;
+  color: #7d7f91;
+  border-color: rgba(3, 2, 19, 0.06);
+}
+
+.buttonLabel {
+  font-weight: 600;
+}
+
+.calendarIcon {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 2px solid #121325;
+  position: relative;
+}
+
+.calendarIcon::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  height: 4px;
+  background: #121325;
+  border-radius: 2px 2px 0 0;
+}
+
+.chevronIcon {
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 8px solid currentColor;
+  margin-left: auto;
+}
+
+.timeRangeShell {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.inputShell {
+  flex: 1;
+  min-height: 2.75rem;
+  background: #f4f4f7;
+  border-radius: 10px;
+  border: 1px solid rgba(3, 2, 19, 0.08);
+  display: flex;
+  align-items: center;
+  padding: 0 1rem;
+  color: #595b6f;
+}
+
+.placeholderText {
+  font-size: 0.9rem;
+  color: #8a8c9d;
+}
+
+.timeDelimiter {
+  font-weight: 600;
+  color: #3f4154;
+}
+
+.buttonRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.primaryButton {
+  border: none;
+  border-radius: 10px;
+  background: #030213;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 0.85rem 1.75rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.primaryButton:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(3, 2, 19, 0.25);
+}
+
+.secondaryButton {
+  border: none;
+  border-radius: 10px;
+  background: #6f7289;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 0.85rem 1.35rem;
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.fullWidthButton {
+  border: none;
+  border-radius: 10px;
+  background: #6f7289;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 0.85rem 1.35rem;
+  flex: 1;
+  min-width: 240px;
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+@media (max-width: 640px) {
+  .stepCard {
+    padding: 1.75rem 1.5rem;
+  }
+
+  .stepHeader {
+    flex-wrap: wrap;
+  }
+
+  .statusBadge {
+    margin-left: auto;
+  }
+}

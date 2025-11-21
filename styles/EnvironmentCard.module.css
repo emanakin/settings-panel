@@ -1,0 +1,98 @@
+.card {
+  background: #ffffff;
+  border: 1px solid rgba(3, 2, 19, 0.08);
+  border-radius: 14px;
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  height: 100%;
+  box-shadow: 0 10px 24px rgba(3, 2, 19, 0.06);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.title {
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: #1b1c2d;
+}
+
+.badge {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #334;
+  background: #f0f1f6;
+  border-radius: 999px;
+  padding: 0.25rem 0.8rem;
+  border: 1px solid rgba(3, 2, 19, 0.06);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.sectionTitle {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #1b1c2d;
+  margin: 0;
+}
+
+.fieldList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 0;
+}
+
+.fieldRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.fieldLabel {
+  flex: 0.45;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  color: #8b8ca0;
+}
+
+.fieldValue {
+  flex: 0.55;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.fieldInput {
+  width: 100%;
+  font-family: "Geist Mono", "Consolas", ui-monospace, SFMono-Regular, Menlo,
+    Monaco, monospace;
+  font-size: 0.88rem;
+  color: #131321;
+  text-align: right;
+  background: #f6f7fb;
+  border: 1px solid rgba(3, 2, 19, 0.08);
+  border-radius: 10px;
+  padding: 0.35rem 0.75rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fieldInput:focus {
+  outline: none;
+  border-color: rgba(3, 2, 19, 0.35);
+  box-shadow: 0 0 0 2px rgba(3, 2, 19, 0.12);
+}
+
+.fieldInput::placeholder {
+  color: #9da0b5;
+}
