@@ -1,6 +1,26 @@
 import styles from "../../../../styles/StepCard.module.css";
 
-const PullMessagesStepCard = () => {
+export interface PullMessagesStepCardProps {
+  dateValue: string;
+  onDateChange: (value: string) => void;
+  expectedRecords: string;
+  onExpectedRecordsChange: (value: string) => void;
+  onPull: () => void;
+  isLoading: boolean;
+  isComplete: boolean;
+}
+
+const PullMessagesStepCard = ({
+  dateValue,
+  onDateChange,
+  expectedRecords,
+  onExpectedRecordsChange,
+  onPull,
+  isLoading,
+  isComplete,
+}: PullMessagesStepCardProps) => {
+  const disableButton = !dateValue || isLoading || isComplete;
+
   return (
     <article className={styles.stepCard}>
       <header className={styles.stepHeader}>
@@ -11,39 +31,45 @@ const PullMessagesStepCard = () => {
             Extract messages from production environment
           </p>
         </div>
+        {isComplete ? (
+          <span className={styles.statusBadge}>Completed</span>
+        ) : null}
       </header>
 
       <div className={styles.cardContent}>
-        <div className={styles.fieldRow}>
-          <div className={styles.field}>
-            <label className={styles.fieldLabel}>Date Range</label>
-            <button className={styles.inputButton} type="button">
-              <span aria-hidden className={styles.calendarIcon} />
-              <span className={styles.buttonLabel}>Select date range</span>
-            </button>
-          </div>
-          <div className={styles.field}>
-            <label className={styles.fieldLabel}>Time Range</label>
-            <div className={styles.timeRangeShell}>
-              <div className={styles.inputShell} />
-              <span className={styles.timeDelimiter}>to</span>
-              <div className={styles.inputShell} />
-            </div>
-          </div>
+        <div className={styles.field}>
+          <label className={styles.fieldLabel}>Date</label>
+          <input
+            className={styles.textInput}
+            type="date"
+            value={dateValue}
+            onChange={(event) => onDateChange(event.target.value)}
+          />
         </div>
         <div className={styles.field}>
           <label className={styles.fieldLabel}>
             Expected Number of Records (Optional)
           </label>
-          <div className={styles.inputShell}>
-            <span className={styles.placeholderText}>e.g., 5000</span>
-          </div>
+          <input
+            className={styles.textInput}
+            type="number"
+            inputMode="numeric"
+            min={0}
+            placeholder="e.g., 5000"
+            value={expectedRecords}
+            onChange={(event) => onExpectedRecordsChange(event.target.value)}
+          />
         </div>
       </div>
 
       <div className={styles.buttonRow}>
-        <button className={styles.primaryButton} type="button">
-          Pull Messages
+        <button
+          className={styles.primaryButton}
+          disabled={disableButton}
+          onClick={onPull}
+          type="button"
+        >
+          {isLoading ? "Pulling..." : "Pull Messages"}
         </button>
       </div>
     </article>

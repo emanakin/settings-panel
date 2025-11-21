@@ -1,131 +1,27 @@
-import { useCallback, useState } from "react";
-
-import EnvironmentCard, {
-  type EnvironmentCardFieldChange,
-  type EnvironmentCardProps,
-} from "@/components/features/settings-panel/EnvironmentCard";
+import EnvironmentCard from "@/components/features/settings-panel/EnvironmentCard";
 import PipelineStatusBar from "@/components/features/settings-panel/PipelineStatusBar";
 import ComputeParityStepCard from "@/components/features/settings-panel/steps/ComputeParityStepCard";
 import LoadMessagesStepCard from "@/components/features/settings-panel/steps/LoadMessagesStepCard";
 import ParseMessagesStepCard from "@/components/features/settings-panel/steps/ParseMessagesStepCard";
 import PullMessagesStepCard from "@/components/features/settings-panel/steps/PullMessagesStepCard";
+import useSettingsPipelineController from "@/lib/pipeline/useSettingsPipelineController";
 import styles from "@/styles/SettingsPanel.module.css";
 
 export interface SettingsPanelProps {
   onClose: () => void;
 }
 
-const pipelineStages = ["Pull", "Load", "Parse", "Compare"];
-
-// Static environment and pipeline data mirrors what is shown in the Figma mock.
-const initialEnvironmentCards: EnvironmentCardProps[] = [
-  {
-    id: "stable",
-    title: "Stable",
-    sections: [
-      {
-        heading: "DB2",
-        fields: [
-          { label: "DATABASE", value: "WOIDB" },
-          { label: "HOSTNAME", value: "cs4cftmdbu1.bns" },
-          { label: "PORT", value: "20030" },
-          { label: "PROTOCOL", value: "TCPIP" },
-          { label: "UID", value: "ftmwoi" },
-          { label: "PWD", value: "uses4bns" },
-        ],
-      },
-      {
-        heading: "MQ",
-        fields: [
-          { label: "MQ_STABLE_QMGR", value: '""' },
-          { label: "MQ_STABLE_CHANNEL", value: '"WOI.ADM.SVRCONN"' },
-          { label: "MQ_STABLE_CONN_NAME", value: '"cs4cftmapu1.bns(5000)"' },
-          { label: "MQ_STABLE_USER", value: '""' },
-          { label: "MQ_STABLE_PASSWORD", value: '""' },
-        ],
-      },
-    ],
-  },
-  {
-    id: "upgraded",
-    title: "Upgraded",
-    sections: [
-      {
-        heading: "DB2",
-        fields: [
-          { label: "DATABASE", value: "WOIDB" },
-          { label: "HOSTNAME", value: "cs4cftmdbu1.bns" },
-          { label: "PORT", value: "20030" },
-          { label: "PROTOCOL", value: "TCPIP" },
-          { label: "UID", value: "ftmwoi" },
-          { label: "PWD", value: "uses4bns" },
-        ],
-      },
-      {
-        heading: "MQ",
-        fields: [
-          { label: "MQ_STABLE_QMGR", value: '""' },
-          { label: "MQ_STABLE_CHANNEL", value: '"WOI.ADM.SVRCONN"' },
-          { label: "MQ_STABLE_CONN_NAME", value: '"cs4cftmapu1.bns(5000)"' },
-          { label: "MQ_STABLE_USER", value: '""' },
-          { label: "MQ_STABLE_PASSWORD", value: '""' },
-        ],
-      },
-    ],
-  },
-  {
-    id: "prod",
-    title: "Prod",
-    badge: "Read Only",
-    sections: [
-      {
-        heading: "DB2",
-        fields: [
-          { label: "DATABASE", value: "WOIDB" },
-          { label: "HOSTNAME", value: "cs4cftmdbu1.bns" },
-          { label: "PORT", value: "20030" },
-          { label: "PROTOCOL", value: "TCPIP" },
-          { label: "UID", value: "ftmwoi" },
-          { label: "PWD", value: "uses4bns" },
-        ],
-      },
-    ],
-  },
-];
-
 const SettingsPanel = ({ onClose }: SettingsPanelProps) => {
-  const [envConfigs, setEnvConfigs] = useState<EnvironmentCardProps[]>(
-    initialEnvironmentCards
-  );
-
-  const handleEnvironmentFieldChange = useCallback(
-    ({ cardId, sectionHeading, label, value }: EnvironmentCardFieldChange) => {
-      setEnvConfigs((previousCards) =>
-        previousCards.map((card) => {
-          if (card.id !== cardId) {
-            return card;
-          }
-
-          return {
-            ...card,
-            sections: card.sections.map((section) => {
-              if (section.heading !== sectionHeading) {
-                return section;
-              }
-
-              return {
-                ...section,
-                fields: section.fields.map((field) =>
-                  field.label === label ? { ...field, value } : field
-                ),
-              };
-            }),
-          };
-        })
-      );
-    },
-    []
-  );
+  const {
+    envConfigs,
+    pipelineStages,
+    completedSteps,
+    handleEnvironmentFieldChange,
+    pullStep,
+    loadStep,
+    parseStep,
+    parityStep,
+  } = useSettingsPipelineController();
 
   return (
     <div className={styles.panel}>
@@ -163,12 +59,40 @@ const SettingsPanel = ({ onClose }: SettingsPanelProps) => {
       </section>
 
       <section className={styles.section}>
-        <PipelineStatusBar completedCount={0} stages={pipelineStages} />
+        <PipelineStatusBar
+          completedCount={completedSteps}
+          stages={pipelineStages}
+        />
         <div className={styles.stepCards}>
-          <PullMessagesStepCard />
-          <LoadMessagesStepCard />
-          <ParseMessagesStepCard />
-          <ComputeParityStepCard />
+          <PullMessagesStepCard
+            dateValue={pullStep.dateValue}
+            expectedRecords={pullStep.expectedRecords}
+            isComplete={pullStep.isComplete}
+            isLoading={pullStep.isLoading}
+            onDateChange={pullStep.setDateValue}
+            onExpectedRecordsChange={pullStep.setExpectedRecords}
+            onPull={pullStep.onPull}
+          />
+          <LoadMessagesStepCard
+            disabled={loadStep.disabled}
+            isComplete={loadStep.isComplete}
+            isLoading={loadStep.isLoading}
+            onLoadBoth={loadStep.loadBoth}
+            onLoadStable={loadStep.loadStable}
+            onLoadUpgraded={loadStep.loadUpgraded}
+          />
+          <ParseMessagesStepCard
+            disabled={parseStep.disabled}
+            isComplete={parseStep.isComplete}
+            isLoading={parseStep.isLoading}
+            onParse={parseStep.onParse}
+          />
+          <ComputeParityStepCard
+            disabled={parityStep.disabled}
+            isComplete={parityStep.isComplete}
+            isLoading={parityStep.isLoading}
+            onCompute={parityStep.onCompute}
+          />
         </div>
       </section>
     </div>

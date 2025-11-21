@@ -1,30 +1,10 @@
+import type {
+  EnvironmentCardConfig,
+  EnvironmentCardFieldChange,
+} from "@/lib/types/environment";
 import styles from "@/styles/EnvironmentCard.module.css";
 
-export interface EnvironmentField {
-  label: string;
-  value: string;
-}
-
-export interface EnvironmentSection {
-  heading: string;
-  fields: EnvironmentField[];
-}
-
-export interface EnvironmentCardProps {
-  id: string;
-  title: string;
-  badge?: string;
-  sections: EnvironmentSection[];
-}
-
-export interface EnvironmentCardFieldChange {
-  cardId: string;
-  sectionHeading: string;
-  label: string;
-  value: string;
-}
-
-export interface EnvironmentCardComponentProps extends EnvironmentCardProps {
+export interface EnvironmentCardProps extends EnvironmentCardConfig {
   onFieldChange?: (change: EnvironmentCardFieldChange) => void;
 }
 
